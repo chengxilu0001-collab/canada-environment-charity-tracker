@@ -51,3 +51,32 @@ def status(rate):
 
 def cost_per_dollar(gifts, fundraising, name, i):
     return fundraising[name][i] / gifts[name][i]
+def summarize(bn, name, returns):
+    """One charity's row for the ranking pages, from its (year, gifts, fundraising) rows."""
+    gifts = []
+    for year, gift, fund in returns:
+        gifts.append(gift)
+    latest_year, latest_gift, latest_fund = returns[-1]
+    rate = growth(gifts)
+    return {"bn": bn, "name": name, "growth": rate, "status": status(rate),
+            "latest_year": latest_year, "cost": latest_fund / latest_gift}
+
+
+# Pattern: Strategy (Meeting 7). A Ranking takes a rule, the way the club's
+# Leaderboard took by_fastest: the same ranking code serves any rule.
+class Ranking:
+
+    def __init__(self, rows, rule):
+        self.rows = rows
+        self.rule = rule
+
+    def ranked(self):
+        return sorted(self.rows, key=self.rule)
+
+
+def by_growth(row):
+    return -row["growth"]
+
+
+def by_cost(row):
+    return row["cost"]

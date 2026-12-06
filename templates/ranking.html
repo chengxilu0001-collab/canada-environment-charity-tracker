@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{ title }}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 2em auto; padding: 0 1em; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <p><a href="/">Growth</a> · <a href="/cost">Cost per dollar</a></p>
+  <h1>{{ title }}</h1>
+  <table>
+    <tr>
+      <th>#</th><th>Charity</th>
+      {% if show == "growth" %}<th>Growth</th><th>Status</th>
+      {% else %}<th>Cost per $1 of gifts ({{ rows[0].latest_year }})</th>{% endif %}
+    </tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td><a href="/charity/{{ row.bn }}">{{ row.name }}</a></td>
+      {% if show == "growth" %}
+      <td>{{ "%+.1f"|format(row.growth * 100) }}%</td>
+      <td>{{ row.status }}</td>
+      {% else %}
+      <td>${{ "%.2f"|format(row.cost) }}</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </table>
+  <p>Source: CRA T3010 returns (open.canada.ca), lines 4500 and 5020. Years 2017-2019 and 2022-2024; CRA removed 2020 and 2021.</p>
+</body>
+</html>
