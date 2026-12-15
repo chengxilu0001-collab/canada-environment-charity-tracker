@@ -1,6 +1,6 @@
 from flask import Flask, render_template, abort
 from charitydb import CharityDB
-from charities import summarize, Ranking, by_growth, by_cost
+from charities import summarize, Ranking, by_growth, by_cost, year_rows
 
 app = Flask(__name__)
 db = CharityDB()          # the facade: the only part of the database this app knows
@@ -32,7 +32,5 @@ def charity(bn):
     name = db.name(bn)
     if name is None:
         abort(404)
-    rows = []
-    for year, gifts, fund in db.returns(bn):
-        rows.append({"year": year, "gifts": gifts, "fundraising": fund, "cost": fund / gifts})
+    rows = year_rows(db.returns(bn))
     return render_template("charity.html", name=name, bn=bn, rows=rows)

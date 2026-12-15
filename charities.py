@@ -51,6 +51,8 @@ def status(rate):
 
 def cost_per_dollar(gifts, fundraising, name, i):
     return fundraising[name][i] / gifts[name][i]
+
+
 def summarize(bn, name, returns):
     """One charity's row for the ranking pages, from its (year, gifts, fundraising) rows."""
     gifts = []
@@ -80,3 +82,12 @@ def by_growth(row):
 
 def by_cost(row):
     return row["cost"]
+
+
+def year_rows(returns):
+    """One charity's (year, gifts, fundraising) rows as lines for its page, with cost per dollar."""
+    rows = []
+    for year, gifts, fund in returns:
+        rows.append({"year": year, "gifts": gifts,
+                    "fundraising": fund, "cost": fund / gifts})
+    return rows
